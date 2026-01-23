@@ -20,6 +20,9 @@ class StudentsUi extends StatelessWidget {
 
     final provider = Provider.of<AttendanceProvide>(context);
     final searchcontroller = provider.searchcontroller;
+    TextEditingController fullnamecontroller = TextEditingController();
+    TextEditingController phoneNocontroller = TextEditingController();
+    TextEditingController placecontroller = TextEditingController();
     final studentData = provider.studentDetailsData
         .where((e) => e.standard == provider.selectedClass)
         .where(
@@ -156,7 +159,70 @@ class StudentsUi extends StatelessWidget {
                                 direction: Axis.horizontal,
                                 children: [
                                   IconButton(
-                                    onPressed: () {},
+                                    onPressed: () {
+                                      showDialog(
+                                        context: context,
+                                        builder: (context) {
+                                          return AlertDialog(
+                                            title: Text('Edit Profile'),
+                                            content: Column(
+                                              mainAxisSize: MainAxisSize.min,
+                                              crossAxisAlignment:
+                                                  CrossAxisAlignment.start,
+                                              children: [
+                                                Text(
+                                                  'Full Name',
+                                                  style: TextStyle(
+                                                    fontFamily:
+                                                        'Poppins-Regular',
+                                                  ),
+                                                ),
+                                                custom_textformfield(
+                                                  controller:
+                                                      fullnamecontroller,
+                                                  hinttext: 'Enter full name',
+                                                ),
+                                                Text(
+                                                  'Phone Number',
+                                                  style: TextStyle(
+                                                    fontFamily:
+                                                        'Poppins-Regular',
+                                                  ),
+                                                ),
+                                                custom_textformfield(
+                                                  controller: phoneNocontroller,
+                                                  hinttext:
+                                                      'Enter Phone Number',
+                                                ),
+                                                Text(
+                                                  'Place',
+                                                  style: TextStyle(
+                                                    fontFamily:
+                                                        'Poppins-Regular',
+                                                  ),
+                                                ),
+                                                custom_textformfield(
+                                                  controller: placecontroller,
+                                                  hinttext: 'Enter Place',
+                                                ),
+                                              ],
+                                            ),
+                                            actions: [
+                                              TextButton(
+                                                onPressed: () {
+                                                  Navigator.pop(context);
+                                                },
+                                                child: Text('Cancel'),
+                                              ),
+                                              TextButton(
+                                                onPressed: () {},
+                                                child: Text('ok'),
+                                              ),
+                                            ],
+                                          );
+                                        },
+                                      );
+                                    },
                                     icon: Icon(
                                       Icons.edit,
                                       color: blue,
@@ -165,7 +231,11 @@ class StudentsUi extends StatelessWidget {
                                   ),
                                   // SizedBox(width: 10),
                                   IconButton(
-                                    onPressed: () {},
+                                    onPressed: () {
+                                      provider.deleteStudent(
+                                        studentData[index].idnumber,
+                                      );
+                                    },
                                     icon: Icon(
                                       Icons.delete_outline_rounded,
                                       color: red,

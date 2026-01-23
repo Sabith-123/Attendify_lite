@@ -1,5 +1,6 @@
 import 'package:attendify_lite/utilities/consents/consents.dart';
 import 'package:attendify_lite/utilities/custom_widget/custom_widget.dart';
+import 'package:attendify_lite/view/ui_design/class_select_ui.dart';
 import 'package:attendify_lite/view_models/attendance_provide.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -47,6 +48,7 @@ class SettingsUi extends StatelessWidget {
                         bottom: 10,
                       ),
                       child: Column(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
@@ -176,7 +178,16 @@ class SettingsUi extends StatelessWidget {
                 ),
               ),
               SizedBox(height: 130),
-              CustomWidgetButtonBlueContainer(text: 'Logout'),
+              CustomWidgetButtonBlueContainer(
+                text: 'Logout',
+                ontap: () {
+                  return Navigator.pushAndRemoveUntil(
+                    context,
+                    MaterialPageRoute(builder: (context) => ClassSelectUi()),
+                    (route) => false,
+                  );
+                },
+              ),
             ],
           ),
         ),

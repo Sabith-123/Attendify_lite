@@ -156,4 +156,13 @@ class AttendanceProvide extends ChangeNotifier {
   void searchfun(String value) {
     notifyListeners();
   }
+
+  //======= delect student ======
+
+  void deleteStudent(String id) {
+    studentDetailsData.removeWhere((e) => e.idnumber == id);
+    notifyListeners();
+  }
+
+  //========= update student details =====
 }
