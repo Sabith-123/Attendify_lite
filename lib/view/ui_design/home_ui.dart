@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:attendify_lite/utilities/consents/consents.dart';
 import 'package:attendify_lite/utilities/custom_widget/custom_widget.dart';
 import 'package:attendify_lite/view_models/attendance_provide.dart';
@@ -9,11 +11,13 @@ class HomeUi extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final studentdata = Provider.of<AttendanceProvide>(
-      context,
-    ).studentDetailsData;
+    final provider = Provider.of<AttendanceProvide>(context);
+    final studentData = provider.studentDetailsData
+        .where((e) => e.standard == provider.selectedClass)
+        .toList();
     final valuesformprovider = Provider.of<AttendanceProvide>(context);
     final providerfun = Provider.of<AttendanceProvide>(context, listen: false);
+
     return Scaffold(
       backgroundColor: white,
       appBar: AppBar(
@@ -74,16 +78,13 @@ class HomeUi extends StatelessWidget {
               ],
             ),
           ),
-          Padding(
-            padding: const EdgeInsets.only(left: 20, right: 20),
-            child: Custom_search_box(),
-          ),
+
           Expanded(
             child: Padding(
               padding: const EdgeInsets.only(right: 20, left: 20),
               child: ListView.builder(
                 padding: EdgeInsets.only(bottom: 20),
-                itemCount: studentdata.length,
+                itemCount: studentData.length,
                 itemBuilder: (context, index) {
                   return Padding(
                     padding: const EdgeInsets.only(top: 10),
@@ -106,8 +107,10 @@ class HomeUi extends StatelessWidget {
                               children: [
                                 CircleAvatar(
                                   radius: 30,
-                                  backgroundImage: AssetImage(
-                                    'assets/images/Ellipse 79.png',
+                                  backgroundImage: MemoryImage(
+                                    base64Decode(
+                                      studentData[index].studentimage,
+                                    ),
                                   ),
                                 ),
                                 SizedBox(width: 20),
@@ -115,20 +118,20 @@ class HomeUi extends StatelessWidget {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Text(
-                                      studentdata[index].fullname!,
+                                      studentData[index].fullname!,
                                       style: TextStyle(
                                         fontFamily: 'Poppins-Bold',
                                       ),
                                     ),
                                     Text(
-                                      'ID:${studentdata[index].idnumber!}',
+                                      'ID:${studentData[index].idnumber!}',
                                       style: TextStyle(
                                         fontFamily: 'Poppins-Medium',
                                         color: textformfildtextcolor,
                                       ),
                                     ),
                                     Text(
-                                      'Std: ${studentdata[index].standard!}',
+                                      'Std: ${studentData[index].standard!}',
                                       style: TextStyle(
                                         fontFamily: 'Poppins-Medium',
                                         color: textformfildtextcolor,
@@ -138,7 +141,15 @@ class HomeUi extends StatelessWidget {
                                 ),
                               ],
                             ),
-                            Switch(value: true, onChanged: (value) {}),
+                            Switch(
+                              value: studentData[index].attend,
+                              onChanged: (val) {
+                                providerfun.attendancemarkfun(
+                                  val,
+                                  studentData[index],
+                                );
+                              },
+                            ),
                           ],
                         ),
                       ),

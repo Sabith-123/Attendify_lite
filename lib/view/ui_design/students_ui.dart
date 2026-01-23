@@ -14,9 +14,24 @@ class StudentsUi extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final studentData = Provider.of<AttendanceProvide>(
-      context,
-    ).studentDetailsData;
+    // final studentData = Provider.of<AttendanceProvide>(
+    //   context,
+    // ).studentDetailsData;
+
+    final provider = Provider.of<AttendanceProvide>(context);
+    final searchcontroller = provider.searchcontroller;
+    final studentData = provider.studentDetailsData
+        .where((e) => e.standard == provider.selectedClass)
+        .where(
+          (e) =>
+              e.fullname.toLowerCase().contains(
+                searchcontroller.text.toLowerCase(),
+              ) ||
+              e.idnumber.toLowerCase().contains(
+                searchcontroller.text.toLowerCase(),
+              ),
+        )
+        .toList();
 
     return Scaffold(
       floatingActionButton: InkWell(
@@ -56,7 +71,12 @@ class StudentsUi extends StatelessWidget {
           padding: const EdgeInsets.only(top: 10, left: 20, right: 20),
           child: Column(
             children: [
-              Custom_search_box(onchanged: (value) {}),
+              Custom_search_box(
+                searchController: searchcontroller,
+                onchanged: (value) {
+                  provider.searchfun(value);
+                },
+              ),
               Expanded(
                 child: ListView.builder(
                   padding: const EdgeInsets.only(bottom: 100),

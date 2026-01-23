@@ -38,10 +38,30 @@ dependencies:
   provider: ^6.1.5+1
   shared_preferences: ^2.5.3
   intl: ^0.20.2
+  internet_connection_checker_plus: ^2.9.1+2
+  flutter_launcher_icons: ^0.14.4
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: "assets/images/user.png"
+  min_sdk_android: 21 # Optional, default is 21
+  # Optional: For Android adaptive icons
+  adaptive_icon_background: "#ffffff" 
+  adaptive_icon_foreground: "assets/images/user.png" 
+  # Optional: For web, Windows, and macOS
+  web:
+    generate: true
+    image_path: "assets/images/user.png"
+  windows:
+    generate: true
+    image_path: "assets/images/user.png"
+  macos:
+    generate: true
+    image_path: "assets/images/user.png"
 
   # The "flutter_lints" package below contains a set of recommended lints to
   # encourage good coding practices. The lint set provided by the package is

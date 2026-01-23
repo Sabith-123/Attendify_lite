@@ -266,15 +266,23 @@ class AddStudentUi extends StatelessWidget {
                 child: custom_Whit_Outer_Container(
                   child: InkWell(
                     onTap: () {
-                      studentfunction.addStudent(
-                        fname: fullnamecontroller.text,
-                        idnumber: idnumbercontroller.text,
-                        phnumber: phonenumbercontroller.text,
-                        place: placecontroller.text,
-                        dob: dateofbirth,
-                        standard: dropdownmenuselectvalue,
-                      );
-                      Navigator.pop(context);
+                      if (imagess != null &&
+                          fullnamecontroller.text.isNotEmpty &&
+                          idnumbercontroller.text.isNotEmpty &&
+                          phonenumbercontroller.text.isNotEmpty &&
+                          placecontroller.text.isNotEmpty &&
+                          dropdownmenuselectvalue != null &&
+                          dateofbirth != null) {
+                        studentfunction.addStudent(
+                          fname: fullnamecontroller.text,
+                          idnumber: idnumbercontroller.text,
+                          phnumber: phonenumbercontroller.text,
+                          place: placecontroller.text,
+                          dob: dateofbirth,
+                          standard: dropdownmenuselectvalue,
+                        );
+                        Navigator.pop(context);
+                      }
                     },
                     child: CustomWidgetButtonBlueContainer(text: 'Save'),
                   ),

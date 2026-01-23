@@ -1,6 +1,8 @@
 import 'package:attendify_lite/utilities/consents/consents.dart';
 import 'package:attendify_lite/utilities/custom_widget/custom_widget.dart';
+import 'package:attendify_lite/view_models/attendance_provide.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 class MonthlyReportUi extends StatefulWidget {
   const MonthlyReportUi({super.key});
@@ -12,6 +14,18 @@ class MonthlyReportUi extends StatefulWidget {
 class _MonthlyReportUiState extends State<MonthlyReportUi> {
   @override
   Widget build(BuildContext context) {
+    final provider = Provider.of<AttendanceProvide>(context);
+
+    final studentData = provider.studentDetailsData
+        .where((e) => e.standard == provider.selectedClass)
+        .where(
+          (e) =>
+              e.fullname.contains(
+                provider.searchcontroller.text.toLowerCase(),
+              ) ||
+              e.idnumber.contains(provider.searchcontroller.text.toLowerCase()),
+        )
+        .toList();
     return Scaffold(
       appBar: AppBar(
         backgroundColor: white,
@@ -34,35 +48,11 @@ class _MonthlyReportUiState extends State<MonthlyReportUi> {
           padding: const EdgeInsets.only(top: 20, left: 20, right: 20),
           child: Column(
             children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Expanded(
-                    child: CustomDropdownmenu(
-                      onChange: (val) {},
-                      hinttext: 'Months',
-                      items: [
-                        DropdownMenuItem(value: 1, child: Text('Jun')),
-                        DropdownMenuItem(value: 2, child: Text('May')),
-                        DropdownMenuItem(value: 3, child: Text('april')),
-                        DropdownMenuItem(value: 4, child: Text('march')),
-                      ],
-                    ),
-                  ),
-                  SizedBox(width: 10),
-                  Expanded(
-                    child: CustomDropdownmenu(
-                      onChange: (val) {},
-                      hinttext: 'Years',
-                      items: [
-                        DropdownMenuItem(value: 1, child: Text('2014')),
-                        DropdownMenuItem(value: 2, child: Text('2020')),
-                        DropdownMenuItem(value: 3, child: Text('2025')),
-                        DropdownMenuItem(value: 4, child: Text('2052')),
-                      ],
-                    ),
-                  ),
-                ],
+              Custom_search_box(
+                searchController: provider.searchcontroller,
+                onchanged: (value) {
+                  provider.searchfun(value);
+                },
               ),
               SizedBox(height: 20),
               Row(
@@ -97,7 +87,7 @@ class _MonthlyReportUiState extends State<MonthlyReportUi> {
               Expanded(
                 child: ListView.builder(
                   padding: EdgeInsets.only(bottom: 50),
-                  itemCount: 10,
+                  itemCount: studentData.length,
 
                   itemBuilder: (context, index) {
                     return Padding(
@@ -125,7 +115,7 @@ class _MonthlyReportUiState extends State<MonthlyReportUi> {
                                         CrossAxisAlignment.start,
                                     children: [
                                       Text(
-                                        'Charlie Brown',
+                                        studentData[index].fullname,
                                         style: TextStyle(
                                           fontFamily: 'Poppins-Bold',
                                           fontSize: 18,
@@ -133,7 +123,7 @@ class _MonthlyReportUiState extends State<MonthlyReportUi> {
                                       ),
                                       // SizedBox(width: 5,),
                                       Text(
-                                        'STU003',
+                                        'ID : ${studentData[index].idnumber}',
                                         style: TextStyle(
                                           fontFamily: 'Poppins-Regular',
                                           // fontSize: 18,

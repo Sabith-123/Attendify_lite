@@ -5,6 +5,7 @@ import 'package:attendify_lite/view/ui_design/home_ui.dart';
 import 'package:attendify_lite/view_models/attendance_provide.dart';
 import 'package:attendify_lite/work.dart';
 import 'package:flutter/material.dart';
+import 'package:internet_connection_checker_plus/internet_connection_checker_plus.dart';
 import 'package:provider/provider.dart';
 
 void main() {
@@ -31,11 +32,18 @@ class Attendify_lite extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'Attendify Lite',
-      // home: ClassSelectUi(),
-      // home: HomeUi(),
-      // home: Work(),
-      home: BottomNavigationBarpage(),
-      // home: AddStudentUi(),
+      home: ClassSelectUi(),
     );
+  }
+}
+
+class InterNetConnection {
+  Future<Widget> checkConnection() async {
+    bool result = await InternetConnection().hasInternetAccess;
+    if (result) {
+      return ClassSelectUi();
+    } else {
+      return Scaffold(body: Center(child: Text("No internet connection")));
+    }
   }
 }

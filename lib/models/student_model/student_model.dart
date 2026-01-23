@@ -6,7 +6,7 @@ class StudentModel {
   final String place;
   final String standard;
   final String dob;
-  final bool attend;
+  bool attend;
 
   StudentModel({
     required this.studentimage,

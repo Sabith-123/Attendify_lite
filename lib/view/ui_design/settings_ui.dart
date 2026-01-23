@@ -1,21 +1,26 @@
 import 'package:attendify_lite/utilities/consents/consents.dart';
 import 'package:attendify_lite/utilities/custom_widget/custom_widget.dart';
+import 'package:attendify_lite/view_models/attendance_provide.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 class SettingsUi extends StatelessWidget {
   const SettingsUi({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final provider = Provider.of<AttendanceProvide>(context);
+    final studentData = provider.studentDetailsData
+        .where((e) => e.standard == provider.selectedClass)
+        .toList();
+    final presentcount = studentData.where((e) => e.attend == true).toList();
+    final absentcount = studentData.where((e) => e.attend == false).toList();
     return Scaffold(
       appBar: AppBar(
         backgroundColor: white,
         elevation: 0,
         title: Center(
-          child: Text(
-            'Monthly Report',
-            style: TextStyle(fontFamily: 'Poppins-Bold'),
-          ),
+          child: Text('Settings', style: TextStyle(fontFamily: 'Poppins-Bold')),
         ),
         shape: Border(
           bottom: BorderSide(width: 2, color: bordercolorwhitegray),
@@ -30,33 +35,95 @@ class SettingsUi extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              custom_Whit_Outer_Container_small(
-                child: Padding(
-                  padding: const EdgeInsets.only(
-                    top: 10,
-                    left: 10,
-                    right: 50,
-                    bottom: 10,
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        'Total Students',
-                        style: TextStyle(fontFamily: 'Poppins-Medium'),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  custom_Whit_Outer_Container_small(
+                    child: Padding(
+                      padding: const EdgeInsets.only(
+                        top: 10,
+                        left: 10,
+                        right: 10,
+                        bottom: 10,
                       ),
-                      Text(
-                        '50',
-                        style: TextStyle(
-                          fontFamily: 'Poppins-Bold',
-                          fontSize: 25,
-                          color: blue,
-                        ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            'Total Students',
+                            style: TextStyle(fontFamily: 'Poppins-Medium'),
+                          ),
+                          Text(
+                            '${studentData.length}',
+                            style: TextStyle(
+                              fontFamily: 'Poppins-Bold',
+                              fontSize: 25,
+                              color: blue,
+                            ),
+                          ),
+                        ],
                       ),
-                    ],
+                    ),
                   ),
-                ),
+                  // SizedBox(width: 5),
+                  custom_Whit_Outer_Container_small(
+                    child: Padding(
+                      padding: const EdgeInsets.only(
+                        top: 10,
+                        left: 10,
+                        right: 10,
+                        bottom: 10,
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            'Present Students',
+                            style: TextStyle(fontFamily: 'Poppins-Medium'),
+                          ),
+                          Text(
+                            '${presentcount.length}',
+                            style: TextStyle(
+                              fontFamily: 'Poppins-Bold',
+                              fontSize: 25,
+                              color: green,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                  // SizedBox(width: 5),
+                  custom_Whit_Outer_Container_small(
+                    child: Padding(
+                      padding: const EdgeInsets.only(
+                        top: 10,
+                        left: 10,
+                        right: 10,
+                        bottom: 10,
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            'Absent Students',
+                            style: TextStyle(fontFamily: 'Poppins-Medium'),
+                          ),
+                          Text(
+                            '${absentcount.length}',
+                            style: TextStyle(
+                              fontFamily: 'Poppins-Bold',
+                              fontSize: 25,
+                              color: red,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
               ),
+
               SizedBox(height: 20),
               custom_settings_tag(
                 title: 'Mark Holiday',

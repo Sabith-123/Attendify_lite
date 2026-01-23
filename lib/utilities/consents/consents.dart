@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
 Color white = Colors.white;
+Color green = Colors.green;
+
 Color black = Colors.black;
 Color blue = Colors.blue;
 Color red = Colors.red;

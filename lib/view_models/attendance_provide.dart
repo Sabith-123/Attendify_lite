@@ -14,7 +14,9 @@ class AttendanceProvide extends ChangeNotifier {
   XFile? imagess;
   Uint8List? imageBytes;
   String? base64Image;
+  String? selectedClass;
 
+  TextEditingController searchcontroller = TextEditingController();
   String? datedata = DateFormat(
     'EEE,MMM,dd,yyyy',
   ).format(DateTime.now()).toString();
@@ -133,5 +135,25 @@ class AttendanceProvide extends ChangeNotifier {
     }
     notifyListeners();
     putData();
+  }
+
+  //=========selected class=======
+
+  void setSelectedClass(String std) {
+    selectedClass = std;
+    notifyListeners();
+  }
+
+  void attendancemarkfun(bool value, StudentModel student) {
+    student.attend = value;
+
+    notifyListeners();
+    putData();
+  }
+
+  //============ search ========
+
+  void searchfun(String value) {
+    notifyListeners();
   }
 }
