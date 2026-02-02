@@ -12,6 +12,7 @@ class HomeUi extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final provider = Provider.of<AttendanceProvide>(context);
+    final dateKey = provider.selectedDateKey;
     final studentData = provider.studentDetailsData
         .where((e) => e.standard == provider.selectedClass)
         .toList();
@@ -53,11 +54,8 @@ class HomeUi extends StatelessWidget {
                     ),
                     SizedBox(width: 5),
                     Text(
-                      valuesformprovider.datedata.toString(),
-                      style: TextStyle(
-                        color: black,
-                        fontFamily: 'Poppins-SemiBold',
-                      ),
+                      provider.selectedDateLabel,
+                      style: const TextStyle(fontFamily: 'Poppins-SemiBold'),
                     ),
                   ],
                 ),
@@ -65,9 +63,9 @@ class HomeUi extends StatelessWidget {
                   onPressed: () async {
                     final pickedDates = await showDatePicker(
                       context: context,
-                      firstDate: DateTime(2025),
-                      lastDate: DateTime(3000),
-                      initialDate: DateTime.now(),
+                      firstDate: DateTime(2010),
+                      lastDate: DateTime.now(),
+                      initialDate: provider.selectedDate,
                     );
                     if (pickedDates != null) {
                       providerfun.datepickerfun(pickedDates);
@@ -142,11 +140,15 @@ class HomeUi extends StatelessWidget {
                               ],
                             ),
                             Switch(
-                              value: studentData[index].attend,
+                              value:
+                                  studentData[index]
+                                      .attendanceByDate[dateKey] ??
+                                  false,
                               onChanged: (val) {
-                                providerfun.attendancemarkfun(
-                                  val,
+                                providerfun.markAttendance(
                                   studentData[index],
+                                  dateKey,
+                                  val,
                                 );
                               },
                             ),

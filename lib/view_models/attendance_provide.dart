@@ -11,15 +11,19 @@ import 'package:shared_preferences/shared_preferences.dart';
 class AttendanceProvide extends ChangeNotifier {
   List<StudentModel> studentDetailsData = [];
 
+  DateTime selectedDate = DateTime.now();
+
+  String get selectedDateKey =>
+      "${selectedDate.year}-${selectedDate.month.toString().padLeft(2, '0')}-${selectedDate.day.toString().padLeft(2, '0')}";
+  DateTime reportMonth = DateTime.now(); // monthly report
+
   XFile? imagess;
   Uint8List? imageBytes;
   String? base64Image;
   String? selectedClass;
 
   TextEditingController searchcontroller = TextEditingController();
-  String? datedata = DateFormat(
-    'EEE,MMM,dd,yyyy',
-  ).format(DateTime.now()).toString();
+
   String? dropdownmenuselectvalue;
   String? dobdate = 'Pick a date';
   Future<void> getData() async {
@@ -32,6 +36,10 @@ class AttendanceProvide extends ChangeNotifier {
           .toList();
     }
     notifyListeners();
+  }
+
+  String get selectedDateLabel {
+    return DateFormat('EEE, MMM-dd-yyyy').format(selectedDate);
   }
 
   Future<void> putData() async {
@@ -111,13 +119,23 @@ class AttendanceProvide extends ChangeNotifier {
     }
   }
 
-  void datepickerfun(DateTime pkdate) {
-    if (pkdate != null) {
-      datedata = DateFormat('EEE,MMM dd,yyyy').format(pkdate);
-    }
+  // void datepickerfun(DateTime pkdate) {
+  //   if (pkdate != null) {
+  //     datedata = DateFormat('EEE,MMM dd,yyyy').format(pkdate);
+  //   }
 
+  //   notifyListeners();
+  //   putData();
+  // }
+
+  void datepickerfun(DateTime date) {
+    selectedDate = date;
     notifyListeners();
-    putData();
+  }
+
+  void markAttendance(StudentModel student, String dateKey, bool value) {
+    student.attendanceByDate[dateKey] = value;
+    notifyListeners();
   }
 
   void dropdownmenufun(String valuedata) {
@@ -135,6 +153,89 @@ class AttendanceProvide extends ChangeNotifier {
     }
     notifyListeners();
     putData();
+  }
+
+  // report
+
+  bool _isSameMonth(DateTime d1, DateTime d2) {
+    return d1.year == d2.year && d1.month == d2.month;
+  }
+
+  void changeReportMonth(DateTime month) {
+    reportMonth = month;
+    notifyListeners();
+  }
+
+  int getPresentDaysForMonth(StudentModel student, DateTime month) {
+    int present = 0;
+
+    student.attendanceByDate.forEach((key, value) {
+      final date = DateTime.parse(key);
+      if (_isSameMonth(date, month) && value) {
+        present++;
+      }
+    });
+
+    return present;
+  }
+
+  int getAbsentDaysForMonth(StudentModel student, DateTime month) {
+    int absent = 0;
+
+    student.attendanceByDate.forEach((key, value) {
+      final date = DateTime.parse(key);
+      if (_isSameMonth(date, month) && !value) {
+        absent++;
+      }
+    });
+
+    return absent;
+  }
+
+  int getTotalMarkedDaysForMonth(StudentModel student, DateTime month) {
+    int total = 0;
+
+    student.attendanceByDate.forEach((key, _) {
+      final date = DateTime.parse(key);
+      if (_isSameMonth(date, month)) {
+        total++;
+      }
+    });
+
+    return total;
+  }
+
+  double getAttendancePercentage(StudentModel student, DateTime month) {
+    final present = getPresentDaysForMonth(student, month);
+    final total = getTotalMarkedDaysForMonth(student, month);
+
+    if (total == 0) return 0.0;
+    return present / total;
+  }
+
+  void sortByHighestAttendance() {
+    studentDetailsData.sort((a, b) {
+      final aPct = getAttendancePercentage(a, reportMonth);
+      final bPct = getAttendancePercentage(b, reportMonth);
+      return bPct.compareTo(aPct);
+    });
+    notifyListeners();
+  }
+
+  void sortByLowestAttendance() {
+    studentDetailsData.sort((a, b) {
+      final aPct = getAttendancePercentage(a, reportMonth);
+      final bPct = getAttendancePercentage(b, reportMonth);
+      return aPct.compareTo(bPct);
+    });
+    notifyListeners();
+  }
+
+  void sortByNameAZ() {
+    studentDetailsData.sort(
+      (a, b) => a.fullname.toLowerCase().compareTo(b.fullname.toLowerCase()),
+    );
+    notifyListeners();
   }
 
   //=========selected class=======

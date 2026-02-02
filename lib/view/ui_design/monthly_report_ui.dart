@@ -1,17 +1,13 @@
+import 'package:attendify_lite/models/student_model/student_model.dart';
 import 'package:attendify_lite/utilities/consents/consents.dart';
 import 'package:attendify_lite/utilities/custom_widget/custom_widget.dart';
 import 'package:attendify_lite/view_models/attendance_provide.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-class MonthlyReportUi extends StatefulWidget {
+class MonthlyReportUi extends StatelessWidget {
   const MonthlyReportUi({super.key});
 
-  @override
-  State<MonthlyReportUi> createState() => _MonthlyReportUiState();
-}
-
-class _MonthlyReportUiState extends State<MonthlyReportUi> {
   @override
   Widget build(BuildContext context) {
     final provider = Provider.of<AttendanceProvide>(context);
@@ -63,6 +59,9 @@ class _MonthlyReportUiState extends State<MonthlyReportUi> {
                       text: 'Highest',
                       containercolor: bordercolorwhitegray,
                       textcolor: black,
+                      ontap: () {
+                        provider.sortByHighestAttendance();
+                      },
                     ),
                   ),
                   SizedBox(width: 10),
@@ -71,6 +70,9 @@ class _MonthlyReportUiState extends State<MonthlyReportUi> {
                       text: 'Lowest',
                       containercolor: bordercolorwhitegray,
                       textcolor: black,
+                      ontap: () {
+                        provider.sortByLowestAttendance();
+                      },
                     ),
                   ),
                   SizedBox(width: 10),
@@ -79,6 +81,9 @@ class _MonthlyReportUiState extends State<MonthlyReportUi> {
                       text: 'A-Z',
                       containercolor: bordercolorwhitegray,
                       textcolor: black,
+                      ontap: () {
+                        provider.sortByNameAZ();
+                      },
                     ),
                   ),
                 ],
@@ -90,6 +95,23 @@ class _MonthlyReportUiState extends State<MonthlyReportUi> {
                   itemCount: studentData.length,
 
                   itemBuilder: (context, index) {
+                    final student = studentData[index];
+
+                    final presentDays = provider.getPresentDaysForMonth(
+                      student,
+                      provider.reportMonth,
+                    );
+
+                    final absentDays = provider.getAbsentDaysForMonth(
+                      student,
+                      provider.reportMonth,
+                    );
+
+                    final percentage = provider.getAttendancePercentage(
+                      student,
+                      provider.reportMonth,
+                    );
+
                     return Padding(
                       padding: const EdgeInsets.only(bottom: 15),
                       child: custom_Whit_Outer_Container(
@@ -162,7 +184,7 @@ class _MonthlyReportUiState extends State<MonthlyReportUi> {
                                     direction: Axis.horizontal,
                                     children: [
                                       Text(
-                                        '20 days',
+                                        '$presentDays days',
                                         style: TextStyle(
                                           fontFamily: 'Poppins-Regular',
                                           // fontSize: 18,
@@ -170,7 +192,7 @@ class _MonthlyReportUiState extends State<MonthlyReportUi> {
                                       ),
                                       SizedBox(width: 10),
                                       Text(
-                                        '2 days',
+                                        '$absentDays days',
                                         style: TextStyle(
                                           fontFamily: 'Poppins-Regular',
                                           color: litered,
@@ -189,7 +211,7 @@ class _MonthlyReportUiState extends State<MonthlyReportUi> {
                                       minHeight: 10,
                                       backgroundColor: red.withOpacity(0.6),
                                       color: blue,
-                                      value: 0.75,
+                                      value: percentage,
                                       trackGap: 5,
                                       borderRadius: BorderRadius.circular(20),
                                     ),
@@ -207,7 +229,7 @@ class _MonthlyReportUiState extends State<MonthlyReportUi> {
                                       ),
                                       child: Center(
                                         child: Text(
-                                          '75 %',
+                                          '${(percentage * 100).toStringAsFixed(0)} %',
                                           style: TextStyle(
                                             fontFamily: 'Poppins-Medium',
                                             color: blue,

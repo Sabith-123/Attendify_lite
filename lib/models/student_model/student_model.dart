@@ -7,6 +7,7 @@ class StudentModel {
   final String standard;
   final String dob;
   bool attend;
+  Map<String, bool> attendanceByDate;
 
   StudentModel({
     required this.studentimage,
@@ -17,7 +18,8 @@ class StudentModel {
     required this.standard,
     required this.dob,
     required this.attend,
-  });
+    Map<String, bool>? attendanceByDate,
+  }) : attendanceByDate = attendanceByDate ?? {};
 
   factory StudentModel.fromjson(Map<String, dynamic> json) {
     return StudentModel(
