@@ -11,11 +11,17 @@ class SettingsUi extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final provider = Provider.of<AttendanceProvide>(context);
+    final dateKey = provider.selectedDateKey;
     final studentData = provider.studentDetailsData
         .where((e) => e.standard == provider.selectedClass)
         .toList();
-    final presentcount = studentData.where((e) => e.attend == true).toList();
-    final absentcount = studentData.where((e) => e.attend == false).toList();
+    final presentcount = studentData
+        .where((e) => e.attendanceByDate[dateKey] == true)
+        .toList();
+    final absentcount = studentData
+        .where((e) => e.attendanceByDate[dateKey] == false)
+        .toList();
+
     return Scaffold(
       appBar: AppBar(
         backgroundColor: white,
